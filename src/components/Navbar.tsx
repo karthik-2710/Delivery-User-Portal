@@ -50,11 +50,11 @@ export default function Navbar() {
                 <div className="flex justify-between h-20 items-center">
                     {/* Logo */}
                     <Link to="/" className="flex items-center gap-3 group">
-                        <div className="relative w-10 h-10 flex items-center justify-center rounded-xl bg-gradient-to-br from-cyan-500 to-blue-600 shadow-lg shadow-cyan-500/20 group-hover:shadow-cyan-500/40 transition-all duration-300">
+                        <div className="relative w-10 h-10 flex items-center justify-center rounded-xl bg-gradient-to-br from-purple-600 to-fuchsia-600 shadow-lg shadow-purple-500/20 group-hover:shadow-purple-500/40 transition-all duration-300">
                             <Package className="text-white w-6 h-6" />
                             <div className="absolute inset-0 rounded-xl bg-white/20 opacity-0 group-hover:opacity-100 transition-opacity" />
                         </div>
-                        <span className="font-bold text-2xl tracking-tight text-white group-hover:text-cyan-400 transition-colors">
+                        <span className="font-bold text-2xl tracking-tight text-white group-hover:text-purple-400 transition-colors">
                             .gdelivery
                         </span>
                     </Link>
@@ -72,7 +72,7 @@ export default function Navbar() {
                             <div className="absolute top-full left-0 w-64 pt-4 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 transform translate-y-2 group-hover:translate-y-0">
                                 <div className="bg-slate-900/90 backdrop-blur-xl border border-slate-700/50 rounded-2xl shadow-2xl p-2 overflow-hidden">
                                     <Link to="/services/express" className="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-slate-800/50 group/item transition-colors">
-                                        <div className="p-2 rounded-lg bg-blue-500/10 text-blue-400 group-hover/item:bg-blue-500/20 transition-colors">
+                                        <div className="p-2 rounded-lg bg-indigo-500/10 text-indigo-400 group-hover/item:bg-indigo-500/20 transition-colors">
                                             <Rocket className="w-5 h-5" />
                                         </div>
                                         <div>
@@ -127,6 +127,12 @@ export default function Navbar() {
 
                         {currentUser ? (
                             <div className="flex items-center gap-4 ml-4">
+                                <Link
+                                    to="/my-orders"
+                                    className="text-slate-400 hover:text-cyan-400 text-sm font-medium transition-colors"
+                                >
+                                    My Orders
+                                </Link>
                                 <span className="text-slate-400 text-sm font-medium">
                                     Hi, <span className="text-slate-200">{currentUser.email?.split('@')[0]}</span>
                                 </span>
@@ -140,7 +146,7 @@ export default function Navbar() {
                         ) : (
                             <Link
                                 to="/login"
-                                className="ml-4 px-6 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-medium shadow-lg shadow-cyan-500/20 hover:shadow-cyan-500/40 hover:scale-105 transition-all duration-300 flex items-center gap-2"
+                                className="ml-4 px-6 py-2.5 rounded-xl bg-gradient-to-r from-purple-600 to-fuchsia-600 text-white font-medium shadow-lg shadow-purple-500/20 hover:shadow-purple-500/40 hover:scale-105 transition-all duration-300 flex items-center gap-2"
                             >
                                 <User className="w-4 h-4" />
                                 <span>Login</span>
@@ -180,12 +186,20 @@ export default function Navbar() {
                             </div>
                             <div className="pt-4 border-t border-slate-800">
                                 {currentUser ? (
-                                    <button
-                                        onClick={handleLogout}
-                                        className="w-full py-3 rounded-xl bg-red-500/10 text-red-500 font-medium hover:bg-red-500/20 transition-colors"
-                                    >
-                                        Logout
-                                    </button>
+                                    <>
+                                        <Link
+                                            to="/my-orders"
+                                            className="block py-3 text-center rounded-xl bg-slate-800 text-slate-300 font-medium hover:bg-slate-700 hover:text-white transition-colors mb-2"
+                                        >
+                                            My Orders
+                                        </Link>
+                                        <button
+                                            onClick={handleLogout}
+                                            className="w-full py-3 rounded-xl bg-red-500/10 text-red-500 font-medium hover:bg-red-500/20 transition-colors"
+                                        >
+                                            Logout
+                                        </button>
+                                    </>
                                 ) : (
                                     <Link
                                         to="/login"

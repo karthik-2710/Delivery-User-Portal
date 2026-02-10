@@ -4,14 +4,16 @@
   --font-display: "Inter", "system-ui", "sans-serif";
   --font-body: "Inter", "system-ui", "sans-serif";
 
-  --color-brand-dark: #0f172a;
-  /* Slate 900 */
-  --color-brand-primary: #38bdf8;
-  /* Sky 400 */
-  --color-brand-secondary: #34d399;
-  /* Emerald 400 */
-  --color-brand-accent: #818cf8;
-  /* Indigo 400 */
+  --color-brand-dark: #7e22ce;
+  /* Purple 700 */
+  --color-brand-primary: #a855f7;
+  /* Purple 500 */
+  --color-brand-secondary: #d946ef;
+  /* Fuchsia 500 */
+  --color-brand-accent: #c084fc;
+  /* Purple 400 */
+  --color-brand-glow: #d8b4fe;
+  /* Purple 300 */
 
   --animate-float: float 6s ease-in-out infinite;
   --animate-fade-in: fadeIn 0.5s ease-out forwards;
@@ -24,10 +26,10 @@
   }
 
   body {
-    @apply bg-slate-950 text-slate-100 overflow-x-hidden min-h-screen selection:bg-brand-primary/30 selection:text-brand-primary;
+    @apply bg-slate-950 text-slate-50 overflow-x-hidden min-h-screen selection:bg-purple-500/30 selection:text-purple-300;
     background-image:
-      radial-gradient(circle at 10% 20%, rgba(56, 189, 248, 0.1) 0%, transparent 20%),
-      radial-gradient(circle at 90% 80%, rgba(52, 211, 153, 0.05) 0%, transparent 25%);
+      radial-gradient(circle at 10% 20%, rgba(168, 85, 247, 0.08) 0%, transparent 20%),
+      radial-gradient(circle at 90% 80%, rgba(217, 70, 239, 0.05) 0%, transparent 25%);
   }
 
   h1,
@@ -43,27 +45,27 @@
 
 @layer components {
   .glass-panel {
-    @apply bg-slate-900/60 backdrop-blur-xl border border-slate-700/50 shadow-2xl rounded-2xl;
+    @apply bg-slate-900/70 backdrop-blur-xl border border-white/10 shadow-xl rounded-2xl;
   }
 
   .glass-card {
-    @apply bg-slate-800/40 backdrop-blur-md border border-slate-700/30 shadow-lg rounded-xl transition-all duration-300 hover:bg-slate-800/60 hover:border-slate-600/50;
+    @apply bg-slate-900/60 backdrop-blur-md border border-white/10 shadow-lg rounded-xl transition-all duration-300 hover:bg-slate-800/80 hover:shadow-xl hover:-translate-y-1;
   }
 
   .btn-primary {
-    @apply bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-medium px-6 py-3 rounded-xl shadow-lg shadow-blue-500/20 hover:shadow-blue-500/40 hover:scale-[1.02] active:scale-95 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100;
+    @apply bg-gradient-to-r from-purple-600 to-fuchsia-600 text-white font-medium px-6 py-3 rounded-xl shadow-lg shadow-purple-900/30 hover:shadow-purple-900/50 hover:scale-[1.02] active:scale-95 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100;
   }
 
   .btn-secondary {
-    @apply bg-slate-800/50 text-slate-200 border border-slate-700 hover:bg-slate-700/50 px-6 py-3 rounded-xl transition-all duration-200 hover:text-white;
+    @apply bg-white/5 text-slate-200 border border-white/10 hover:bg-white/10 px-6 py-3 rounded-xl transition-all duration-200 hover:text-white shadow-sm;
   }
 
   .input-field {
-    @apply w-full bg-slate-900/50 border border-slate-700 rounded-xl px-4 py-3 text-slate-100 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-primary/50 focus:border-brand-primary/50 transition-all duration-200;
+    @apply w-full bg-slate-900/50 border border-slate-700 rounded-xl px-4 py-3 text-white placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-purple-500/50 focus:border-purple-500 transition-all duration-200;
   }
 
   .nav-link {
-    @apply text-slate-400 hover:text-brand-primary transition-colors duration-200 text-sm font-medium relative;
+    @apply text-slate-400 hover:text-purple-400 transition-colors duration-200 text-sm font-medium relative;
   }
 
   .nav-link.active {
